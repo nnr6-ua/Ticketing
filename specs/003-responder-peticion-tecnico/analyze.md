@@ -1,6 +1,8 @@
 # Análisis de consistencia — HU-03 Petición de información
 
-Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/information-request.openapi.yaml` y código implementado.
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
+Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/ticket-information.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |
 |---|---|---|

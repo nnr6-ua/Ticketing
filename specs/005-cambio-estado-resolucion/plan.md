@@ -52,16 +52,26 @@ HU-05 añade al técnico asignado la capacidad de hacer avanzar el ticket por la
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-La constitución del proyecto está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, 2026-11-02). Se evalúan sus cinco principios y sus restricciones adicionales:
+La constitución del proyecto está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, ratificada el 2026-11-02; texto original restaurado el 2026-11-21). Se evalúan sus cinco principios rectores originales y sus restricciones adicionales derivadas:
 
-| Principio / restricción | Resultado | Justificación |
+| # | Principio rector canónico | Resultado | Justificación |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASS | Máquina de estados pura, sin motores externos ni columnas nuevas en `tickets`. |
+| 2 | Idioma y mercado | PASS | Mensajes es-ES, fechas `Europe/Madrid` y moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASS | Solo transiciones y resolución de HU-05; ninguna acción administrativa o de notificación añadida. |
+| 4 | Verificable por una persona no técnica | PASS | El panel de trabajo y los quickstarts permiten comprobar estados y resolución desde la app; pruebas ejecutables de la matriz 5×5. |
+| 5 | Datos del usuario con respeto | PASS | Identidad desde JWT; escrituras limitadas al técnico asignado; `viewer_capabilities` y `is_internal` filtrados en servidor; sin secretos. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Resultado | Justificación |
 |---|---|---|
-| I. Arquitectura por capas y stack fijado | PASS | Se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, TypeScript, Pinia, Tailwind y Vitest; los endpoints delegan en `ticket_workflow.py` y `ticket_timeline.py`. |
-| II. Modelo de datos estable y migraciones aditivas | PASS | `tickets` no recibe columnas nuevas; la migración `0003_ticket_timeline` solo añade tabla, enum e índices, con `downgrade()` verificable. La resolución es append-only en la línea temporal. |
-| III. Seguridad y mínimo privilegio | PASS | Identidad solo desde JWT; escrituras limitadas al técnico asignado; `viewer_capabilities` y el filtro `is_internal` se calculan en servidor; sin `v-html`. |
-| IV. Contratos primero y pruebas verificables | PASS | Contratos OpenAPI y de componentes documentados antes de implementar; matriz 5×5, validaciones, atomicidad, concurrencia, idempotencia, visibilidad y códigos estables tienen pruebas explícitas. |
-| V. Simplicidad, trazabilidad y español de España | PASS | Máquina de estados pura, sin motores externos; línea temporal inmutable con autor y fecha; mensajes es-ES, fechas `Europe/Madrid` y accesibilidad WCAG 2.1 AA. |
-| Restricciones adicionales | PASS | Formato de error heredado, comandos POST compatibles con el cliente, paginación del historial y presupuesto p95 < 300 ms. |
+| Arquitectura por capas y stack fijado | PASS | Se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, TypeScript, Pinia, Tailwind y Vitest; endpoints delegan en servicios. |
+| Modelo de datos estable y migraciones aditivas | PASS | `0003_ticket_timeline` solo añade tabla, enum e índices, con `downgrade()` verificable; resolución append-only. |
+| Seguridad y visibilidad | PASS | Sin `v-html`; datos internos filtrados antes de serializar. |
+| Contratos y pruebas | PASS | OpenAPI y contrato de componentes previos; matriz, validaciones, atomicidad, concurrencia, idempotencia, visibilidad y códigos estables cubiertos. |
+| Trazabilidad y accesibilidad | PASS | Línea temporal inmutable con autor y fecha; WCAG 2.1 AA. |
+| Restricciones adicionales | PASS | Formato de error heredado, comandos POST, paginación y p95 < 300 ms. |
 
 **Post-design re-check (Phase 1)**: PASS. El diseño final no introduce violaciones de la constitución; no se requiere `Complexity Tracking`.
 

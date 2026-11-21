@@ -172,21 +172,29 @@ SLA_AMBER_THRESHOLD_PCT = 70.0   # ámbar: 70 % <= cumplimiento < 90 %
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-| Principio | Evaluación | Evidencia |
+| # | Principio rector canónico | Evaluación | Evidencia |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | ✓ PASS | YAGNI: sin gráficos, exportación, tablas nuevas ni caché materializada; una sola consulta y agregación en memoria. |
+| 2 | Idioma y mercado | ✓ PASS | Interfaz y mensajes en es-ES; fechas `Europe/Madrid` mostradas y UTC almacenadas; moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | ✓ PASS | Solo el dashboard de HU-07; no se añaden correos, exportaciones ni gestión de tickets. |
+| 4 | Verificable por una persona no técnica | ✓ PASS | `quickstart.md` con matriz de permisos, límites exactos de SLA, semáforo en umbral, totales y estados vacíos; pruebas de backend y frontend comprobables desde la app. |
+| 5 | Datos del usuario con respeto | ✓ PASS | Identidad solo del JWT; `require_supervisor_or_admin` en servidor; 403 sin revelar datos; sin correos, creadores ni tickets individuales en la respuesta; sin `v-html`. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Evaluación | Evidencia |
 |---|---|---|
-| I. Arquitectura por capas y stack fijado | ✓ PASS | `api/v1/sla_dashboard.py` (orquestación) → `services/sla_dashboard.py` (reglas y agregación) → modelos/db en solo lectura; `schemas/sla_dashboard.py` como contrato E/S. Sin tecnologías nuevas: FastAPI, SQLAlchemy, Vue 3, Tailwind, Pinia |
-| II. Modelo de datos estable y migraciones aditivas | ✓ PASS | **Sin migración**: no se añaden ni alteran tablas, columnas, enums ni índices. La línea temporal append-only se consulta, nunca se escribe. El único cambio de datos documentado es la adición de `tzdata` a `requirements.txt` (dependencia, no esquema) |
-| III. Seguridad y mínimo privilegio | ✓ PASS | Identidad solo del JWT; `require_supervisor_or_admin` en servidor para ambos endpoints; 403 sin revelar datos; sin correos, creadores ni tickets individuales en la respuesta; `Cache-Control: no-store`; sin `v-html` |
-| IV. Contratos primero y pruebas verificables | ✓ PASS | `contracts/sla-dashboard.openapi.yaml` y `contracts/frontend-components.md` antes de implementar; `quickstart.md` con escenarios ejecutables (matriz de permisos, límites exactos de SLA, semáforo en umbral, conciliación de totales, estados vacíos); pruebas de backend y frontend listadas |
-| V. Simplicidad, trazabilidad y experiencia en español | ✓ PASS | YAGNI: sin gráficos, sin exportación, sin tablas nuevas, sin caché materializada; cada cifra trazable a tickets y reglas (HU07-RN-17); es-ES, fechas `Europe/Madrid` mostradas / UTC almacenadas; WCAG 2.1 AA |
-| Restricción: formato de error `{"detail": {"code", "message"}}` | ✓ PASS | Reutiliza `ApiError` y handlers registrados; códigos nuevos estables: `invalid_date_range` |
-| Restricción: cliente GET/POST | ✓ PASS | Solo endpoints GET nuevos |
-| Restricción: p95 < 300 ms servidor | ✓ PASS | Una consulta con `LIMIT` implícito de población (rango de fechas) y agregación O(n) en memoria; medición incluida en pruebas (HU07-SC-002 más holgada) |
-| Concurrencia / atomicidad / idempotencia (constitución IV) | ✓ N/A | Módulo de solo lectura: no escribe en `tickets` ni en `ticket_timeline_entries`; la lectura es una única `SELECT` en transacción de lectura (HU07-RN-12). Se añade T075 como prueba de concurrencia real sobre PostgreSQL |
+| Arquitectura por capas y stack fijado | ✓ PASS | `api/v1/sla_dashboard.py` → `services/sla_dashboard.py` → modelos/db en solo lectura; `schemas/sla_dashboard.py` como contrato E/S; sin tecnologías nuevas. |
+| Modelo de datos estable | ✓ PASS | Sin migración: no se alteran tablas, columnas, enums ni índices; la línea temporal append-only solo se consulta. |
+| Seguridad y visibilidad | ✓ PASS | `Cache-Control: no-store`; la respuesta no expone datos internos ni de terceros. |
+| Contratos y pruebas | ✓ PASS | `contracts/sla-dashboard.openapi.yaml` y `contracts/frontend-components.md` antes de implementar; pruebas listadas y trazadas a FR/SC. |
+| Formato de error y compatibilidad GET/POST | ✓ PASS | `ApiError` reutilizado con `invalid_date_range`; solo endpoints GET nuevos. |
+| Rendimiento p95 < 300 ms | ✓ PASS | Agregación O(n) sobre una única proyección SQL; medición incluida en pruebas. |
+| Concurrencia / atomicidad / idempotencia | ✓ N/A | Módulo de solo lectura: una única `SELECT` en transacción de lectura; T075 añade prueba de concurrencia real sobre PostgreSQL. |
 
 **Veredicto**: sin violaciones. No se requiere `Complexity Tracking`.
 
-**Re-evaluación tras Fase 1** (post-diseño de `research.md`, `data-model.md`, `contracts/`, `quickstart.md`): los contratos no introducen escrituras, esquema ni permisos nuevos; la agregación en Python sobre una única proyección SQL mantiene el stack y la paridad PG/SQLite de pruebas; los umbrales viven en un único módulo de utilidades. Todos los principios siguen en PASS.
+**Re-evaluación tras Fase 1** (post-diseño de `research.md`, `data-model.md`, `contracts/`, `quickstart.md`): los contratos no introducen escrituras, esquema ni permisos nuevos; la agregación en Python sobre una única proyección SQL mantiene el stack y la paridad PG/SQLite de pruebas; los umbrales viven en un único módulo de utilidades. Los cinco principios rectores y su desglose derivado siguen en PASS.
 
 ## Project Structure
 

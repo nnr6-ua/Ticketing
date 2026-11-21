@@ -1,5 +1,7 @@
 # Análisis de consistencia — HU-05 Cambio de estado y resolución
 
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
 Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/ticket-workflow.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |

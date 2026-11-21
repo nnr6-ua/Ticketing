@@ -34,15 +34,25 @@ El usuario creador de un ticket puede consultar en cualquier momento el estado a
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-| # | Constitution principle / restriction | Assessment | Status |
+| # | Principio rector canónico | Assessment | Status |
 |---|---|---|---|
-| I | Arquitectura por capas y stack fijado: api → services → models/db; endpoints solo orquestan; lógica en services; no nuevas tecnologías | La consulta de estado y timeline se implementa como endpoints GET que orquestan servicios existentes (`ticket_timeline.get_timeline`, `ticket_by_id`); se reusa el stack actual (FastAPI, SQLAlchemy, Pydantic, Vue 3). No se introduce nueva tecnología. | PASS |
-| II | Modelo de datos estable y migraciones aditivas; histórico append-only e inmutable | No se modifica el esquema: se reusan `tickets` y `ticket_timeline_entries` de HU-05. La línea temporal es append-only y se consulta sin editar ni eliminar entradas. | PASS |
-| III | Seguridad y mínimo privilegio: identidad por JWT; autorización en servidor; datos internos nunca al usuario creador | `can_read_ticket` permite lectura al creador o roles operativos. `viewer_capabilities` oculta `is_internal=true` a quien no sea asignado/supervisor/admin. El usuario creador ve solo comentarios públicos (per HU02-RN-03 de la especificación). | PASS |
-| IV | Contratos primero y pruebas verificables; matriz de estados, permisos, visibilidad, atomicidad, idempotencia, códigos de error | Se documentan contratos de endpoint (GET ticket, GET timeline) en `contracts/`; se cubren pruebas de permisos y visibilidad de comentarios internos. | PASS |
-| V | Simplicidad, trazabilidad y experiencia en español; línea temporal con autor, fecha, estado anterior/nuevo; interfaz en es-ES, fechas Europe/Madrid, UTC almacenado | La línea temporal ya registra autor, fecha y hora (HU-05); esta historia la muestra ordenada cronológicamente. Interfaz en español; fechas en Europe/Madrid. | PASS |
+| 1 | Simplicidad ante todo | Se reutilizan los endpoints y servicios existentes; no se crea modelo ni persistencia nueva. | PASS |
+| 2 | Idioma y mercado | Interfaz y mensajes en es-ES; moneda en euro si se mostrara importe. | PASS |
+| 3 | Cero alcance fantasma | Solo se muestra el estado y la línea temporal definidos en HU-02; sin acciones nuevas. | PASS |
+| 4 | Verificable por una persona no técnica | `quickstart.md` permite comprobar la consulta y la visibilidad desde la app; pruebas de permisos y visibilidad incluidas. | PASS |
+| 5 | Datos del usuario con respeto | Identidad por JWT; `viewer_capabilities` filtra comentarios internos en servidor antes de responder. | PASS |
 
-Gates evaluated: all 5 principles pass. No violations; no Complexity Tracking entries required.
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Assessment | Status |
+|---|---|---|
+| Arquitectura por capas y stack fijado | Endpoints GET que orquestan `ticket_timeline.get_timeline` y `ticket_by_id`; se reusa FastAPI, SQLAlchemy, Pydantic y Vue 3 sin tecnología nueva. | PASS |
+| Modelo de datos estable e histórico append-only | Sin cambios de esquema; la línea temporal se consulta sin editar ni eliminar entradas. | PASS |
+| Seguridad y visibilidad | `can_read_ticket` permite lectura al creador o roles operativos; los comentarios internos se ocultan a quien no es asignado/supervisor/admin. | PASS |
+| Contratos y pruebas | Contratos GET documentados en `contracts/`; pruebas de permisos y visibilidad de comentarios internos. | PASS |
+| Español, fechas y trazabilidad | Línea temporal con autor y fecha; interfaz en es-ES; fechas en `Europe/Madrid` y almacenamiento UTC. | PASS |
+
+Gates evaluated: los 5 principios rectores pasan. No violations; no Complexity Tracking entries required.
 
 ## Project Structure
 
@@ -128,12 +138,12 @@ See `specs/002-ticket-timeline-history/quickstart.md`.
 
 ### Re-evaluated Constitution Check (post-design)
 
-| # | Constitution principle / restriction | Post-design assessment | Status |
+| # | Principio rector canónico | Post-design assessment | Status |
 |---|---|---|---|
-| I | Capas y stack fijado | Endpoints GET orquestan servicios existentes; sin nuevas tecnologías. | PASS |
-| II | Datos estables, histórico append-only | Sin cambios de esquema; timeline solo se lee. | PASS |
-| III | Seguridad y mínimo privilegio | Comentarios internos filtrados por rol/asignación en servidor. | PASS |
-| IV | Contratos y pruebas | Contratos OpenAPI documentados; pruebas de permisos y visibilidad. | PASS |
-| V | Simplicidad, trazabilidad, español | Línea temporal con autor/fecha; interfaz en es-ES. | PASS |
+| 1 | Simplicidad ante todo | Sin tecnología, modelo ni persistencia nueva. | PASS |
+| 2 | Idioma y mercado | Interfaz y mensajes en es-ES. | PASS |
+| 3 | Cero alcance fantasma | El diseño final solo consulta estado y línea temporal. | PASS |
+| 4 | Verificable por una persona no técnica | Escenarios y pruebas de permisos/visibilidad ejecutables. | PASS |
+| 5 | Datos del usuario con respeto | Comentarios internos filtrados por rol/asignación en servidor. | PASS |
 
-All gates pass post-design. No violations.
+All gates pass post-design. El desglose operativo derivado (capas, histórico `append-only`, contratos y fechas) permanece verificado sin cambios. No violations.

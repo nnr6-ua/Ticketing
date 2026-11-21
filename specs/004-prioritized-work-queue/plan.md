@@ -61,15 +61,25 @@ Esta historia no crea, edita, reasigna ni cambia estados de tickets: consume el 
 
 *GATE: debe pasar antes de la Fase 0 y re-evaluarse tras la Fase 1.*
 
-> La constitución aplicable está ratificada en `.specify/memory/constitution.md` (v1.0.0). `CONSTITUTION.md` en la raíz es solo un resumen informativo; ante conflicto prevalece la constitución ratificada. Se aplican sus cinco principios rectores.
+> La constitución aplicable está ratificada en `.specify/memory/constitution.md` (v1.0.0; texto original restaurado el 2026-11-21). `CONSTITUTION.md` en la raíz es solo un resumen informativo; ante conflicto prevalece la constitución ratificada. Se aplican sus cinco principios rectores originales.
 
-| Principio canónico | Cumplimiento | Evidencia en el diseño |
-|-----------|--------------|------------------------|
-| **I. Arquitectura por capas y stack fijado** | ✅ Pasa | Un endpoint, una vista, un store y servicios ya existentes; sin WebSockets, colas ni tecnologías nuevas. El orden y el SLA se calculan en `services`, nunca en el componente. |
-| **II. Modelo de datos estable y migraciones aditivas** | ✅ Pasa | `finalized_at` y los índices son aditivos y compatibles hacia atrás, con `upgrade()`/`downgrade()`; la línea temporal no se modifica. |
-| **III. Seguridad y mínimo privilegio** | ✅ Pasa | La consulta se limita al técnico autenticado, con la única excepción documentada de la cola colectiva de tickets sin responsable en `en_progreso` (HU-03); no se acepta `technician_id` del cliente. |
-| **IV. Contratos primero y pruebas verificables** | ✅ Pasa | `contracts/work-queue.openapi.yaml`, pruebas de contrato, integración y componentes, y escenarios ejecutables en `quickstart.md` antes de cerrar la historia. |
-| **V. Simplicidad, trazabilidad y experiencia en español** | ✅ Pasa | Paginación suficiente para ≤ 100 tickets, interfaz y errores en es-ES, fechas en `Europe/Madrid`, colores acompañados de icono y texto, y foco accesible. |
+| # | Principio rector canónico | Cumplimiento | Evidencia en el diseño |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | ✅ Pasa | Un endpoint, una vista y un store; paginación suficiente para ≤ 100 tickets; sin WebSockets, colas ni tecnologías nuevas. |
+| 2 | Idioma y mercado | ✅ Pasa | Interfaz, errores y estados en es-ES; fechas en `Europe/Madrid`; moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | ✅ Pasa | Solo la cola definida en HU-04; la vista de detalle y el aviso en vivo pertenecen a HU-06 y no se reproducen aquí. |
+| 4 | Verificable por una persona no técnica | ✅ Pasa | Escenarios ejecutables en `quickstart.md` y pruebas de contrato, integración y componentes que se comprueban desde la app. |
+| 5 | Datos del usuario con respeto | ✅ Pasa | Consulta limitada al técnico autenticado; sin `technician_id` del cliente; cola colectiva acotada a tickets sin responsable en `en_progreso` devueltos por HU-03. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Cumplimiento | Evidencia en el diseño |
+|----------|--------------|------------------------|
+| Arquitectura por capas y stack fijado | ✅ Pasa | El orden y el SLA se calculan en `services`, nunca en el componente; se reutilizan servicios, esquemas, store y componentes existentes. |
+| Modelo de datos estable y migraciones aditivas | ✅ Pasa | `finalized_at` y los índices son aditivos y compatibles hacia atrás, con `upgrade()`/`downgrade()`; la línea temporal no se modifica. |
+| Seguridad y mínimo privilegio | ✅ Pasa | Única excepción documentada: cola colectiva de `assignee_id IS NULL` y `en_progreso` (HU-03). |
+| Contratos primero y pruebas verificables | ✅ Pasa | `contracts/work-queue.openapi.yaml`, pruebas de contrato, integración y componentes, y escenarios trazados a FR/SC. |
+| Simplicidad, trazabilidad y experiencia en español | ✅ Pasa | Colores acompañados de icono y texto, foco accesible y trazabilidad RF/SC en la spec. |
 
 **Resultado del gate**: sin violaciones. No se requiere sección de complejidad justificada.
 
@@ -77,15 +87,15 @@ Esta historia no crea, edita, reasigna ni cambia estados de tickets: consume el 
 
 *Re-evaluación tras completar `research.md`, `data-model.md`, `contracts/work-queue.openapi.yaml` y `quickstart.md`.*
 
-| Principio canónico | Resultado | Nota |
-|-----------|-----------|------|
-| I. Arquitectura por capas y stack fijado | PASA | El diseño final mantiene un único endpoint y reutiliza servicios, esquemas, store y componentes existentes. |
-| II. Modelo de datos estable y migraciones aditivas | PASA | La migración añade `finalized_at` e índices; no hay renombrados ni borrados. |
-| III. Seguridad y mínimo privilegio | PASA | El contrato y las pruebas negativas impiden ver tickets asignados a otros técnicos; la cola colectiva queda acotada a `assignee_id IS NULL` y `en_progreso`. |
-| IV. Contratos primero y pruebas verificables | PASA | El OpenAPI se valida con `backend/tests/contract/test_work_queue_contract.py`; los escenarios de `quickstart.md` están trazados a FR/SC. |
-| V. Simplicidad, trazabilidad y experiencia en español | PASA | Sin funcionalidad fuera de alcance; estados, errores y fechas en es-ES; indicadores con color, icono y texto. |
+| # | Principio rector canónico | Resultado | Nota |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASA | Un único endpoint y reutilización de servicios, esquemas, store y componentes. |
+| 2 | Idioma y mercado | PASA | Estados, errores y fechas en es-ES; moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASA | Sin funcionalidad fuera de HU-04; no se implementa la vista de detalle de HU-06. |
+| 4 | Verificable por una persona no técnica | PASA | OpenAPI validado por `backend/tests/contract/test_work_queue_contract.py`; escenarios de `quickstart.md` trazados a FR/SC. |
+| 5 | Datos del usuario con respeto | PASA | Pruebas negativas impiden ver tickets de otros técnicos; cola colectiva acotada a `assignee_id IS NULL` y `en_progreso`. |
 
-**Resultado post-diseño**: sin violaciones.
+**Resultado post-diseño**: sin violaciones. El desglose operativo derivado (migración aditiva, colas, contratos y accesibilidad) permanece verificado.
 
 ## Estructura del Proyecto
 

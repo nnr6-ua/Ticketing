@@ -4,7 +4,7 @@ Estado: todas completadas y verificadas en el código vigente.
 
 | ID | Tarea | Evidencia |
 |---|---|---|
-| T000-01 | Ratificar constitución canónica | `.specify/memory/constitution.md` v1.0.0 |
+| T000-01 | Ratificar constitución canónica | `.specify/memory/constitution.md` v1.0.0; cinco principios originales restaurados el 2026-11-21 |
 | T000-02 | Fijar roles y estados | `spec.md`, `data-model.md` |
 | T000-03 | Fijar formato de error `detail.code/message` | `contracts/api-conventions.md` |
 | T000-04 | Fijar línea temporal `append-only` | `data-model.md`, HU-02 |

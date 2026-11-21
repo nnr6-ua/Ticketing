@@ -1,5 +1,7 @@
 # Análisis de consistencia — HU-08 Configuración SLA
 
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
 Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/admin-configuration.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |

@@ -27,15 +27,17 @@ Todos los datos de esta portada se han obtenido ejecutando `git log`, `git branc
 |---|---|
 | **Título del proyecto** | Sistema de Mesa de Ayuda (Helpdesk Ticketing) |
 | **Subtítulo** | Gestión de incidencias por tickets con cola de trabajo priorizada, cumplimiento de SLA y trazabilidad inmutable |
-| **Autores (identidades de Git)** | Nayara `<nnr6@alu.ua.es>` — 24 commits · José Miguel Sáez Castro `<jmsc22@usal.es>` / `<124054536+jmsc22-ua@users.noreply.github.com>` / `jmsc22-ua` — 14 commits |
+| **Autores (identidades de Git)** | Nayara `<nnr6@alu.ua.es>` — 25 commits · José Miguel Sáez Castro `<jmsc22@usal.es>` / `<124054536+jmsc22-ua@users.noreply.github.com>` / `jmsc22-ua` — 15 commits |
 | **Rama activa** | `master` (rama por defecto del repositorio remoto) |
 | **Primer commit** | `aad3cf8` — 2026-10-23 20:00:32 +0200 — Nayara — *feat: inicializar proyecto Ticketing con especificación completa* |
-| **Último commit (HEAD)** | `867d1edaf3ca449550332bd8ea5bccf3d684f4e2` (corto `867d1ed`) |
-| **Fecha del último commit** | 2026-11-19 20:53:23 +0100 |
-| **Autor / mensaje del último commit** | Nayara — *Merge demo-video: vídeo y reproductor de todas las historias* |
-| **Total de commits** | 38 (18 de contenido + 20 *merges*) |
-| **Ventana temporal** | 2026-10-23 → 2026-11-19 (28 días) |
+| **Último commit (HEAD)** | `2d781fae30b5269c72b7ef199623f0b135604c00` (corto `2d781fa`) |
+| **Fecha del último commit** | 2026-11-21 13:40:59 +0100 |
+| **Autor / mensaje del último commit** | Nayara — *carpetas y video completado* |
+| **Total de commits** | 40 (20 de contenido + 20 *merges*) |
+| **Ventana temporal** | 2026-10-23 → 2026-11-21 (29 días) |
 | **Repositorio remoto** | `origin` → `https://github.com/nnr6-ua/Ticketing.git` |
+
+Los registros de proceso añadidos el 2026-11-21 (`clarify-register.md`, informes `analyze-inicial/final`, `converge-inicial/final`, matrices y esta memoria revisada) estaban en el árbol de trabajo local en el momento de cerrar la entrega; no forman parte del HEAD `2d781fa` hasta que se confirmen y se envíen al remoto.
 
 ### 1.2 Resumen ejecutivo
 
@@ -94,7 +96,7 @@ Ejecutadas el 2026-11-19 en el entorno de desarrollo (Windows, Python 3.12.14, N
 | Backend (ejecución 2) | `pytest -q --tb=no -rs` | 622 | 599 | 22 | 1 | 383,64 s |
 | Backend (verificación final 2026-11-21, Linux) | `pytest -q --tb=short` | 622 | 599 | 22 | 1 | 229,15 s |
 | Frontend | `npm test` (`vitest run`) | 55 ficheros | **395** | 0 | 0 | 18,00 s |
-| Frontend (verificación final 2026-11-21) | `npm run build` + `npm test` | 55 ficheros | **395** | 0 | 0 | 13,88 s |
+| Frontend (verificación final 2026-11-21) | `npm run build` + `npm test` | 55 ficheros | **395** | 0 | 0 | 18,77 s |
 
 - Las **22 pruebas omitidas** están marcadas con `@pytest.mark.postgres` y requieren `TEST_DATABASE_URL` apuntando a un PostgreSQL 16 real (concurrencia con `with_for_update` y rendimiento real); sobre SQLite se saltran automáticamente.
 - Los **fallos y la verificación final** están analizados con detalle en la [sección 7](#7-pruebas-y-validación); el fallo histórico de rendimiento del dashboard quedó resuelto y el único fallo de la verificación final es un p95 sensible a la carga de la suite que pasa aislado.
@@ -110,7 +112,7 @@ Ejecutadas el 2026-11-19 en el entorno de desarrollo (Windows, Python 3.12.14, N
 | URL SSH/HTTPS de `origin` | `https://github.com/nnr6-ua/Ticketing.git` |
 | Rama por defecto | `master` |
 | Fecha de creación (API de GitHub) | 2026-10-22T10:14:01Z |
-| Último empuje (`pushed_at`) | 2026-11-19T19:54:48Z |
+| Último empuje (`pushed_at`, API de GitHub) | 2026-11-21T12:41:48Z |
 | Lenguaje detectado | Python |
 | Licencia | Sin licencia detectada por la API de GitHub |
 | Pull Requests | 4 creados, 4 fusionados (0 abiertos) |
@@ -147,19 +149,23 @@ Una mesa de ayuda interna resuelve incidencias informáticas y de servicios de l
 
 ### 3.4 Principios de la constitución
 
-Fuente: [`.specify/memory/constitution.md`](../.specify/memory/constitution.md) — *fuente única de verdad*; `CONSTITUTION.md` (raíz) son resúmenes informativos. **Versión 1.0.0, ratificada y última enmienda: 2026-11-02.**
+Fuente: [`.specify/memory/constitution.md`](../.specify/memory/constitution.md) — *fuente única de verdad*; `CONSTITUTION.md` (raíz) y `.opencode/constitution.md` son resúmenes informativos. **Versión 1.0.0, ratificada el 2026-11-02; texto original restaurado el 2026-11-21 sin cambio de versión.**
 
-| # | Principio | Contenido esencial |
+Durante la integración se había sustituido el texto original por un perfil operativo alternativo. Se ha restaurado el texto proporcionado para la entrega; el perfil operativo se conserva ahora como **desglose derivado**, subordinado a estos cinco principios.
+
+| # | Principio rector | Contenido esencial |
 |---|---|---|
-| I | Arquitectura por capas y stack fijado | Backend FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL; frontend Vue 3 + TypeScript + Vite + Pinia + Tailwind. Dirección `api → services → models/db`; los endpoints solo orquestan. Prohibido añadir tecnologías, colas o servicios externos sin enmienda. |
-| II | Modelo de datos estable y migraciones aditivas | Cambios de esqueleto solo aditivos y compatibles hacia atrás; migración Alembic con `upgrade()`/`downgrade()` verificables. El histórico de negocio es **append-only e inmutable**. |
-| III | Seguridad y mínimo privilegio | Identidad exclusivamente del JWT (`Authorization: Bearer`); autorización siempre en servidor; datos internos jamás se envían a quien no puede verlos; secretos solo por variables de entorno; prohibido `v-html` con contenido de usuario. |
-| IV | Contratos primero y pruebas verificables (**NO NEGOCIABLE**) | Contratos OpenAPI y de componentes antes de implementar; pruebas ejecutables de matriz de estados, permisos, visibilidad, atomicidad, concurrencia, idempotencia y códigos de error. Concurrencia real sobre PostgreSQL. Sin verificación ejecutable no hay terminación. |
-| V | Simplicidad, trazabilidad y experiencia en español | YAGNI; la línea temporal es la fuente de trazabilidad; interfaz y mensajes en es-ES, fechas mostradas en `Europe/Madrid` y almacenadas en UTC; WCAG 2.1 AA y responsive. |
+| 1 | **Simplicidad ante todo** | Ante dos soluciones, siempre la más simple. Es una versión 1; nada de complejidad anticipada. |
+| 2 | **Idioma y mercado** | Todo el producto en español de España. Moneda, si es necesaria: euro. |
+| 3 | **Cero alcance fantasma** | NO implementar ninguna funcionalidad que no esté escrita en la spec. Si surge una idea nueva, se propone, no se construye. |
+| 4 | **Verificable por una persona no técnica** | Cada criterio de éxito debe poder comprobarse usando la app, sin leer código. |
+| 5 | **Datos del usuario con respeto** | Pedir solo lo imprescindible. No introducir claves ni secretos en el código. |
+
+**Desglose operativo derivado**: stack FastAPI/SQLAlchemy/Alembic/PostgreSQL + Vue 3/TypeScript/Vite/Pinia/Tailwind con dirección `api → services → models/db`; cambios de esquema aditivos con migraciones reversibles e histórico `append-only`; identidad desde JWT y autorización en servidor; contratos OpenAPI/de componentes antes de implementar; interfaz en es-ES con fechas `Europe/Madrid` y almacenamiento UTC, accesibilidad WCAG 2.1 AA y trazabilidad en la línea temporal.
 
 **Restricciones adicionales**: PostgreSQL en desarrollo y producción (SQLite solo en pruebas); formato de error `{"detail": {"code": "...", "message": "..."}}` con códigos estables en `snake_case`; compatibilidad con clientes que solo exponen GET/POST (comandos modelados como recursos POST); **rendimiento p95 < 300 ms de servidor** en lecturas y comandos, con historial paginado; contraste AA, foco visible, `role="alert"`/`aria-live` y navegación por teclado.
 
-**Puertas de calidad**: especificación → plan → tareas antes de implementar; *Constitution Check* antes de la Fase 0 y tras la Fase 1; análisis de consistencia de solo lectura; antes de fusionar, suites en verde, migraciones `upgrade`/`downgrade` verificadas, revisión de accesibilidad y revisión de visibilidad de datos internos.
+**Puertas de calidad**: especificación → plan → tareas antes de implementar; *Constitution Check* de los cinco principios rectores antes de la Fase 0 y tras la Fase 1; análisis de consistencia de solo lectura; antes de fusionar, suites en verde, migraciones `upgrade`/`downgrade` verificadas, revisión de accesibilidad y revisión de visibilidad de datos internos.
 
 ---
 
@@ -574,6 +580,19 @@ Rutas reales extraídas de `app.main.app` (`from app.main import app` + recorrid
 | Sugerencias por palabras clave (sin ML) | Clasificador automático | Supuesto 2 de la especificación; YAGNI para v1 |
 | Bloqueo optimista con `expected_updated_at` + `ConflictBanner` | Bloqueo pesimista en todas las lecturas | Evita pisar cambios concurrentes sin bloquear la cola |
 
+### 5.8 Registros de clarificación, análisis y convergencia
+
+Para hacer auditable el proceso Spec Kit se separaron tres momentos por historia: evidencia esperada **antes** de implementar, **resultado** tras verificar código y pruebas, y **criterios** de convergencia iniciales frente a su cierre. Los archivos son:
+
+| Registro | Ubicación | Función |
+|---|---|---|
+| `clarify-register.md` | `specs/000-helpdesk-ticketing/` | 31 decisiones con pregunta, respuesta, justificación, historia, situación, diff y evidencia. |
+| `analyze-inicial.md` / `analyze-final.md` | una por carpeta `000`–`008` | Riesgos y criterios esperados frente a hallazgos cerrados con responsable, revisor y evidencia. |
+| `converge-inicial.md` / `converge-final.md` | una por carpeta `000`–`008` | Criterios de cierre frente a resultado verificado, con tareas y excepciones. |
+| `traceability-matrix.md` / `validation-matrix.md` | `specs/000-helpdesk-ticketing/` | Trazabilidad global de las 8 historias y cobertura de recorrido habitual, caso límite y permisos/estado. |
+
+La revisión fue cruzada: Nayara revisó HU-04…HU-07 y José Miguel Sáez Castro revisó HU-01…HU-03 y HU-08. Los `analyze.md` y `converge.md` originales permanecen como resúmenes enlazados a estos informes, no como sustitutos.
+
 ---
 
 ## 6. Implementación
@@ -909,7 +928,7 @@ Test Files  55 passed (55)
 
 Ninguno de los dos fallos correspondía a una regla de negocio rota: el primero era un presupuesto de rendimiento ya trackeado y cerrado, y el segundo un artefacto de la suite en Windows.
 
-**Verificación final de la entrega** (2026-11-21, Linux): backend `1 failed, 599 passed, 22 skipped in 229,15 s`; frontend `55 files, 395 passed in 13,88 s`; `npm run build` correcto; `workflow.yml` y los 8 contratos YAML analizables. El único fallo backend fue `test_information_commands_and_my_tickets_p95` (p95 de `information-requests` 419,47 ms bajo carga de la suite, frente a 300 ms de presupuesto); al ejecutarse aislado pasa en 2,74 s con 30 muestras. La prueba de rendimiento del dashboard pasó con `2 passed`.
+**Verificación final de la entrega** (2026-11-21, Linux): backend `1 failed, 599 passed, 22 skipped in 229,15 s`; frontend `55 files, 395 passed in 18,77 s`; `npm run build` correcto; `workflow.yml` y los 8 contratos YAML analizables. El único fallo backend fue `test_information_commands_and_my_tickets_p95` (p95 de `information-requests` 419,47 ms bajo carga de la suite, frente a 300 ms de presupuesto); al ejecutarse aislado pasa en 2,74 s con 30 muestras. La prueba de rendimiento del dashboard pasó con `2 passed`.
 
 ### 7.4 Pruebas de permisos y reglas críticas
 
@@ -937,7 +956,7 @@ Ninguno de los dos fallos correspondía a una regla de negocio rota: el primero 
 
 En la ejecución de referencia documentada en `specs/005-cambio-estado-resolucion/tasks.md` (T072), el p95 de `POST /tickets/{id}/status-transitions` fue de **24,09 ms** frente a un presupuesto de 300 ms.
 
-**Estado de la validación manual**: todas las historias HU-01 … HU-08 cuentan con escenarios en `quickstart.md`; la HU-04 y la HU-07 conservan tareas de documentación de quickstart abiertas (ver sección 9).
+**Estado de la validación manual**: todas las historias HU-01 … HU-08 cuentan con escenarios en `quickstart.md` y con cobertura de las tres situaciones exigidas en [`specs/000-helpdesk-ticketing/validation-matrix.md`](../specs/000-helpdesk-ticketing/validation-matrix.md). La HU-07 quedó cerrada (96/96); la HU-04 conserva la excepción de ejecución manual V-01…V-22 documentada en la sección 10.4.
 
 ---
 
@@ -1100,13 +1119,14 @@ El proyecto sigue el flujo declarado en `.specify/workflows/speckit/workflow.yml
 
 | Paso | Artefacto generado | Presente en el repositorio |
 |---|---|---|
-| `specify` | `specs/<NNN>-<nombre>/spec.md` + `checklists/requirements.md` | 9 carpetas, 104 ficheros |
-| `clarify` | Resolución de dudas integrada en el `spec.md` (sin marcadores `[NEEDS CLARIFICATION]`) | 9 checklists; Q1–Q3 de HU-07 confirmadas |
+| `specify` | `specs/<NNN>-<nombre>/spec.md` + `checklists/requirements.md` | 9 carpetas, 133 ficheros |
+| `clarify` | Resolución integrada en el `spec.md` y registro estructurado | 9 checklists; [`clarify-register.md`](../specs/000-helpdesk-ticketing/clarify-register.md) con 31 decisiones, 30 cerradas y 1 excepción |
 | `plan` | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/*` | 9 planes + 9 investigaciones + 9 modelos de datos + 8 contratos YAML + 6 contratos/componentes MD |
 | `tasks` | `tasks.md` desglose T001…T099+ con trazabilidad a RF/SC | 9 ficheros (el núcleo `000` añade sus tareas de gobernanza) |
-| `analyze` | `analyze.md`: revisión de consistencia de solo lectura | 9 ficheros, con hallazgos y resolución |
+| `analyze` | `analyze-inicial.md`, `analyze.md` e `analyze-final.md` | 9×3 ficheros; 30 hallazgos cerrados y 1 excepción documentada |
 | `implement` | `implement.md` + código backend/frontend/pruebas | 9 ficheros de implementación; ver secciones 6 y 7 |
-| `converge` | `converge.md`: cierre de historias y brechas | 9 ficheros, con estado final y seguimiento |
+| `converge` | `converge-inicial.md`, `converge.md` y `converge-final.md` | 9×3 ficheros; 9/9 specs convergidas (HU-04 con excepción de entorno) |
+| `review-analysis` | [`traceability-matrix.md`](../specs/000-helpdesk-ticketing/traceability-matrix.md) y [`validation-matrix.md`](../specs/000-helpdesk-ticketing/validation-matrix.md) | Trazabilidad de 8 historias y cobertura de tres situaciones por historia |
 
 ### 9.2 Estado de las tareas por especificación
 
@@ -1117,24 +1137,20 @@ Recuento real de casillas de `specs/*/tasks.md` (`- [X]` completadas / `- [ ]` a
 | `001-crear-ticket` | 80 | 0 | 80 | 100 % |
 | `002-ticket-timeline-history` | 33 | 0 | 33 | 100 % |
 | `003-responder-peticion-tecnico` | 65 | 0 | 65 | 100 % |
-| `004-prioritized-work-queue` | 103 | 7 | 110 | 93,6 % |
+| `004-prioritized-work-queue` | 105 | 5 | 110 | 95,5 % |
 | `005-cambio-estado-resolucion` | 79 | 0 | 79 | 100 % |
 | `006-reasignar-escalar-ticket` | 127 | 0 | 127 | 100 % |
-| `007-dashboard-cumplimiento-sla` | 89 | 7 | 96 | 92,7 % |
+| `007-dashboard-cumplimiento-sla` | 96 | 0 | 96 | 100 % |
 | `008-configuracion-plazos-sla` | 150 | 0 | 150 | 100 % |
-| **Total** | **726** | **14** | **740** | **98,1 %** |
+| **Total** | **735** | **5** | **740** | **99,3 %** |
 
-**Tareas abiertas (14)** — todas de validación, endurecimiento o cobertura; ninguna cambia contrato ni resultados funcionales:
+**Tareas abiertas (5)** — todas de ejecución manual en la HU-04; ninguna cambia contrato ni resultados funcionales:
 
 | Especificación | Tareas | Naturaleza |
 |---|---|---|
-| `004-prioritized-work-queue` | T085–T088, T090 | Documentar/ejecutar los escenarios V-01…V-22 y cerrar la evidencia manual de `quickstart.md` |
-| | T094, T095 | Regresión DST en `test_sla.py` y suite completa contra PostgreSQL 16 con `TEST_DATABASE_URL` |
-| `007-dashboard-cumplimiento-sla` | T082, T084 | Guard de rol en cliente y tratamiento de `403` durante refresco sin revelar agregados (backend ya devuelve `403`) |
-| | T087, T091, T094, T095 | Acción «Ampliar fechas», contraste axe-core y pruebas de límites de fechas/DST |
-| | T096 | Cobertura de atribución heredada sin entradas de línea temporal |
+| `004-prioritized-work-queue` | T085–T088, T090 | Ejecutar con navegador y lector de pantalla los escenarios V-01…V-22 y cerrar la evidencia manual de `quickstart.md` |
 
-> T078–T081 y T083, T085, T086, T088–T090, T092 y T093 se cerraron al verificar el código vigente. En particular, T079 quedó resuelta con el recorrido de una sola pasada en `sla_dashboard.py`; la prueba `test_snapshot_meets_server_latency_budget` pasó en la verificación final (2 passed).
+> T094 y T095 se cerraron con evidencia en `backend/tests/unit/test_sla.py:159-209` y `quickstart.md:188-196,425-426`. En HU-07 se cerraron T082, T084, T087, T091, T094, T095 y T096 con evidencia en `router/index.ts:84-89`, `slaDashboard.ts:315-323,395-418` y sus pruebas. En particular, T079 quedó resuelta con el recorrido de una sola pasada en `sla_dashboard.py`; la prueba `test_snapshot_meets_server_latency_budget` pasó en la verificación final (2 passed).
 
 ### 9.3 Iteraciones reconstruidas a partir de `git log`
 
@@ -1152,17 +1168,19 @@ Recuento real de casillas de `specs/*/tasks.md` (`- [X]` completadas / `- [ ]` a
 | 9 · HU-07 | 2026-11-18 | `3624ab6`, `e69942d`, `8f18495` (PR #4) | Dashboard de cumplimiento |
 | 10 · Integración | 2026-11-18 | `7439926`, `ceeda09`, `8adbd19`, `f29303a`, `810d8d7`, `1c8773e` (PR #1), `49c1516`, `bb80120`, `dbf0174` | Renumeración, unificación de navegación, resolución de conflictos y cierres de HU-02/HU-03/HU-04 |
 | 11 · Cierre HU-08 y demo | 2026-11-19 | `875e938`, `a6a4496`, `6e1a747`, `867d1ed` | Configuración SLA completa y vídeo demo |
+| 12 · Entrega documental | 2026-11-21 | `2d781fa` (`HEAD`) | Carpetas y vídeo completados; sobre este HEAD se añaden los registros de clarify/analyze/converge y los ZIP finales |
 
 ### 9.4 Historial de commits y ramas
 
-- **38 commits** en total (18 de contenido, 20 *merges*), entre el 2026-10-23 y el 2026-11-19.
-- **Autores**: Nayara (24) y José Miguel Sáez Castro (14, con tres identidades de configuración: `José Miguel`, `José Miguel Sáez Castro` y `jmsc22-ua`).
-- **Ramas locales presentes**: `master`, `hu-04-cola-trabajo`, `hu-05-cambiar-estado`, `hu-06-reasignar-escalar`, `hu-07-dashboard-sla`.
+- **40 commits** en total (20 de contenido, 20 *merges*), entre el 2026-10-23 y el 2026-11-21.
+- **Autores**: Nayara (25) y José Miguel Sáez Castro (15, con tres identidades de configuración: `José Miguel`, `José Miguel Sáez Castro` y `jmsc22-ua`).
+- **Ramas locales presentes**: `master`, `demo-video`, `hu-01-crear-ticket`, `hu-02-consultar-estado`, `hu-03-responder-tecnico`, `hu-04-cola-trabajo`, `hu-05-cambiar-estado`, `hu-06-reasignar-escalar`, `hu-07-dashboard-sla`, `hu-08-configuracion-sla`.
 - **Ramas en el remoto**: `master` + `hu-01-crear-ticket`, `hu-02-consultar-estado`, `hu-03-responder-tecnico`, `hu-04-cola-trabajo`, `hu-05-cambiar-estado`, `hu-06-reasignar-escalar`, `hu-07-dashboard-sla`, `hu-08-configuracion-sla` (una por historia).
 
 Últimos commits representativos:
 
 ```text
+2d781fa|2026-11-21|Nayara|carpetas y video completado
 867d1ed|2026-11-19|Nayara|Merge demo-video: vídeo y reproductor de todas las historias
 6e1a747|2026-11-19|Nayara|Añade demo en vídeo y reproductor de todas las historias
 a6a4496|2026-11-19|Nayara|Merge hu-08-configuracion-sla: cierre de configuración SLA
@@ -1196,20 +1214,20 @@ Los 4 PR creados están **fusionados**; no hay PR abiertos. El resto de historia
 
 ### 10.1 Lo que se consiguió
 
-- **Las 8 historias de usuario están implementadas y verificadas**: 705 de 740 tareas de especificación cerradas (95,3 %), con 622 pruebas de backend y 395 de frontend.
-- **Contratos primero**: 9 documentos OpenAPI/de componentes en `specs/*/contracts/`, validados por pruebas de contrato ejecutables.
+- **Las 8 historias de usuario están implementadas y verificadas**: 735 de 740 tareas de especificación cerradas (99,3 %), con 599 pruebas de backend aprobadas (22 omitidas y 1 sensible a carga) y 395 de frontend.
+- **Contratos primero (desglose operativo derivado)**: 9 documentos OpenAPI/de componentes en `specs/*/contracts/`, validados por pruebas de contrato ejecutables.
 - **Integridad histórica**: línea temporal inmutable con restricciones en base de datos, idempotencia por `request_id` y configuración SLA versionada y no retroactiva.
 - **Seguridad en servidor**: identidad solo desde JWT, tres guardas de rol, 403 sin revelar datos, `Cache-Control: no-store` y `Vary: Authorization` en el dashboard, y cero secretos en el repositorio.
 - **Despliegue reproducible**: una imagen multi-etapa, tres servicios con healthchecks encadenados, migraciones automáticas con reintentos y datos persistidos en volúmenes nombrados.
 - **Accesibilidad e idioma**: interfaz íntegramente en es-ES, semáforo e indicadores de riesgo comunicados con color **+ icono + texto**, y pruebas `axe-core`.
-- **Proceso de ingeniería**: Spec Kit completo (specify → clarify → plan → tasks → analyze → implement → converge) con trazabilidad bidireccional entre requisitos, tareas, código y pruebas.
+- **Proceso de ingeniería**: Spec Kit completo (specify → clarify → plan → tasks → checklist → analyze → implement → converge) con registro estructurado de clarificaciones, informes de análisis inicial/final, convergencia inicial/final y trazabilidad bidireccional entre requisitos, tareas, código y pruebas.
 
 ### 10.2 Problemas técnicos encontrados
 
 **Integración de ramas y conflictos de merge.** La paralelización por historia provocó cuatro puntos de fricción reales, todos resueltos y visibles en el historial:
 
 1. **Conflictos de contenido en frontend y backend** al fusionar HU-04 con el resto (commits `8adbd19` *resolución conflictos* y `f29303a` *Resolución conflictos frontend y backend*), incluido el desajuste de navegación por rol unificado en `ceeda09`.
-2. **Pérdida de la constitución ratificada** durante el merge de HU-04: resuelta explícitamente en `810d8d7` *chore: conservar constitution ratificada en merge de hu-04*, refuerzo de que `.specify/memory/constitution.md` es fuente única de verdad.
+2. **Pérdida y sustitución de la constitución ratificada**: el merge de HU-04 se preservó en `810d8d7` *chore: conservar constitution ratificada en merge de hu-04*, pero el texto original acabó reemplazado por un perfil operativo alternativo. El 2026-11-21 se restauraron los cinco principios originales en `.specify/memory/constitution.md` y el perfil operativo pasó a ser un desglose derivado, subordinado a ellos.
 3. **Líneas de migración divergentes**: `0004` y `0005` nacieron dos veces (HU-06/HU-08 y HU-02/HU-03), obligando a crear las revisiones de fusión `0007_merge_hu06_hu08` y `0009_merge_public_comments`, además de `0008_sync_ticket_number_sequence` para resincronizar la secuencia de números de ticket tras las uniones.
 4. **Renumeración de carpetas de especificación** (`7439926`) para que la raíz fuera `000` y la numeración secuencial cuadrara con las historias.
 
@@ -1227,13 +1245,22 @@ Los 4 PR creados están **fusionados**; no hay PR abiertos. El resto de historia
 
 ### 10.3 Trabajo futuro
 
-1. **Completar la documentación de quickstart** de HU-04 (T085–T088, T090) con la ejecución manual de los escenarios V-01…V-22.
-2. **Endurecer frontend del dashboard**: guard de rol completo (T082), tratamiento del `403` como denegación sin revelar agregados (T084) y acción real «Ampliar fechas» (T087). El backend ya devuelve `403`; queda alinear el cliente con el requisito explícito.
-3. **Accesibilidad y cobertura**: contraste axe-core en HU-07 (T091), fechas inclusivas/DST (T094/T095) y atribución heredada sin entradas de línea temporal (T096).
-4. **Estabilizar la medición de HU-03 bajo carga de suite**: `test_information_commands_and_my_tickets_p95` pasa aislado pero registró 419 ms en la ejecución completa; conviene aislar los cronómetros o ejecutar las pruebas de presupuesto en un job separado.
-5. **Suite contra PostgreSQL 16 real** (T095) y regresión DST de HU-04 (T094) con `TEST_DATABASE_URL` en CI.
-6. **Notificaciones por email**: fuera de alcance de v1; la campana en aplicación cubre HU-03/HU-06 y no hay configuración SMTP.
-7. **Fuera de alcance de v1** según la especificación: base de conocimiento, app móvil, ITIL completo, horarios laborales/festivos en el SLA, API pública, multi-tenant y SLA configurable desde la interfaz.
+1. **Ejecutar los escenarios manuales V-01…V-22 de HU-04** (T085–T088, T090) con navegador y lector de pantalla, adjuntando capturas y resultados a `quickstart.md`.
+2. **Estabilizar la medición de HU-03 bajo carga de suite**: `test_information_commands_and_my_tickets_p95` pasa aislado pero registró 419 ms en la ejecución completa; conviene aislar los cronómetros o ejecutar las pruebas de presupuesto en un job separado.
+3. **Suite contra PostgreSQL 16 real en CI**: configurar `TEST_DATABASE_URL` para ejecutar las 22 pruebas `@pytest.mark.postgres` y verificar migraciones `upgrade`/`downgrade` y concurrencia real.
+4. **Notificaciones por email**: fuera de alcance de v1; la campana en aplicación cubre HU-03/HU-06 y no hay configuración SMTP.
+5. **Fuera de alcance de v1** según la especificación: base de conocimiento, app móvil, ITIL completo, horarios laborales/festivos en el SLA, API pública, multi-tenant y SLA configurable desde la interfaz.
+
+### 10.4 Limitaciones y excepciones documentadas
+
+| Limitación / excepción | Responsable | Revisor | Alcance e impacto | Plan de cierre |
+|---|---|---|---|---|
+| T085–T088 y T090 de HU-04: escenarios V-01…V-22 no ejecutados con navegador/lector de pantalla en este entorno. | José Miguel Sáez Castro | Nayara | Afecta solo a la evidencia manual de interacción, contraste y refresco en vivo; no cambia spec, contrato, cálculo SLA ni código. | Ejecutar el recorrido manual de `specs/004-prioritized-work-queue/quickstart.md` con navegador y tecnología de asistencia; adjuntar capturas y resultados a la versión siguiente de la memoria. |
+| 22 pruebas backend `@pytest.mark.postgres` omitidas por ausencia de `TEST_DATABASE_URL`. | Nayara y José Miguel | Revisión cruzada | Concurrencia con `with_for_update` y rendimiento real no ejecutados sobre PostgreSQL 16; SQLite sigue siendo el fallback local. | Ejecutar en CI con PostgreSQL 16 y documentar salida de `alembic upgrade/downgrade`. |
+| `test_information_commands_and_my_tickets_p95`: 0,419 s bajo carga de suite frente a 0,300 s; aislado pasa en 2,74 s. | Nayara | José Miguel | Sensibilidad al cronómetro compartido, no regla de negocio rota. | Separar pruebas de presupuesto en job dedicado. |
+| Registros de proceso y ZIP finales generados en el árbol de trabajo local tras el HEAD `2d781fa`. | Nayara | José Miguel | GitHub todavía no contiene estos cambios hasta confirmar y enviar commit; el ZIP sí los incluye. | Confirmar commit/push y verificar que el remoto quede alineado con la memoria. |
+
+No se han marcado como completadas tareas sin evidencia ejecutable; las cinco casillas abiertas y estas cuatro excepciones son el registro honesto del estado de entrega.
 
 ---
 
@@ -1272,7 +1299,7 @@ El repositorio incluye una demo completa añadida en el commit `6e1a747` (*Añad
 | Vídeo completo (entrega) | `frontend/public/demo/video/demo-completa.mp4` | 28.965.043 bytes (~28 MiB), H.264 y `+faststart`, 41 min 11 s de archivo; el guion cubre 39 min 43 s |
 | Vídeo fuente | `frontend/public/demo/video/demo-completa.webm` | 56.360.375 bytes (~54 MiB), VP9; se conserva en el repositorio como fuente y no se incluye en `DemoSSD_G07.zip` |
 | Contenido estructurado | Embebido en el HTML | **31 historias, 177 escenarios Gherkin y 159 casos límite** |
-| Paquete de entrega | `DemoSSD_G07.zip` | 27.294.897 bytes (~26 MiB), contiene `index.html` y `video/demo-completa.mp4`; sin WebM para cumplir el límite conjunto de 100 MB |
+| Paquete de entrega | `DemoSSD_G07.zip` | 27.295.480 bytes (~26 MiB), contiene `index.html`, `video/demo-completa.mp4` y `LEEME.txt`; el reproductor usa rutas relativas y funciona también abriendo el HTML desde disco. Sin WebM para cumplir el límite conjunto de 100 MB |
 
 Capítulos del reproductor (marcas reales del *data set* del demo):
 
@@ -1303,40 +1330,40 @@ Capítulos del reproductor (marcas reales del *data set* del demo):
 
 ### 12.1 Repositorio
 
-- **https://github.com/nnr6-ua/Ticketing** — rama `master`, HEAD `867d1edaf3ca449550332bd8ea5bccf3d684f4e2` (2026-11-19).
+- **https://github.com/nnr6-ua/Ticketing** — rama `master`, HEAD `2d781fae30b5269c72b7ef199623f0b135604c00` (2026-11-21). Los registros de proceso finales están en el árbol de trabajo local pendiente de confirmación/envío.
 - `origin` → `https://github.com/nnr6-ua/Ticketing.git`
 
 ### 12.2 Inventario de documentación
 
-**`specs/` — 9 carpetas, 104 ficheros**
+**`specs/` — 9 carpetas, 133 ficheros**
 
-Todas las carpetas incluyen `spec.md`, `plan.md`, `tasks.md`, `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md`, `analyze.md`, `implement.md` y `converge.md`; la spec `000` añade además `contracts/api-conventions.md`.
+Todas las carpetas incluyen `spec.md`, `plan.md`, `tasks.md`, `research.md`, `data-model.md`, `quickstart.md`, `checklists/requirements.md`, `analyze-inicial.md`, `analyze.md`, `analyze-final.md`, `implement.md`, `converge-inicial.md`, `converge.md` y `converge-final.md`. La spec `000` añade los registros globales `clarify-register.md`, `traceability-matrix.md` y `validation-matrix.md`, además de `contracts/api-conventions.md`.
 
 | Carpeta | Ficheros | Contratos específicos |
 |---|---:|---|
-| `000-helpdesk-ticketing` | 11 | `contracts/api-conventions.md` |
-| `001-crear-ticket` | 11 | `contracts/openapi.yaml` |
-| `002-ticket-timeline-history` | 11 | `contracts/ticket-timeline.query.openapi.yaml` |
-| `003-responder-peticion-tecnico` | 12 | `contracts/ticket-information.openapi.yaml`, `contracts/frontend-components.md` |
-| `004-prioritized-work-queue` | 11 | `contracts/work-queue.openapi.yaml` |
-| `005-cambio-estado-resolucion` | 12 | `contracts/ticket-workflow.openapi.yaml`, `contracts/frontend-components.md` |
-| `006-reasignar-escalar-ticket` | 12 | `contracts/assignee-change.openapi.yaml`, `contracts/frontend-components.md` |
-| `007-dashboard-cumplimiento-sla` | 12 | `contracts/sla-dashboard.openapi.yaml`, `contracts/frontend-components.md` |
-| `008-configuracion-plazos-sla` | 12 | `contracts/admin-configuration.openapi.yaml`, `contracts/frontend-components.md` |
+| `000-helpdesk-ticketing` | 18 | `contracts/api-conventions.md` + 3 registros globales |
+| `001-crear-ticket` | 15 | `contracts/openapi.yaml` |
+| `002-ticket-timeline-history` | 15 | `contracts/ticket-timeline.query.openapi.yaml` |
+| `003-responder-peticion-tecnico` | 16 | `contracts/ticket-information.openapi.yaml`, `contracts/frontend-components.md` |
+| `004-prioritized-work-queue` | 15 | `contracts/work-queue.openapi.yaml` |
+| `005-cambio-estado-resolucion` | 16 | `contracts/ticket-workflow.openapi.yaml`, `contracts/frontend-components.md` |
+| `006-reasignar-escalar-ticket` | 16 | `contracts/assignee-change.openapi.yaml`, `contracts/frontend-components.md` |
+| `007-dashboard-cumplimiento-sla` | 16 | `contracts/sla-dashboard.openapi.yaml`, `contracts/frontend-components.md` |
+| `008-configuracion-plazos-sla` | 16 | `contracts/admin-configuration.openapi.yaml`, `contracts/frontend-components.md` |
 
 **Paquetes de entrega generados**
 
 | ZIP | Contenido | Tamaño |
 |---|---|---:|
-| `ProyectoSSD_G07.zip` | 453 ficheros: fuentes, tests, docs, specs y `.specify/`; excluye `.git/`, `node_modules/`, `dist/`, cachés y el vídeo fuente WebM | ~1,1 MiB |
-| `DemoSSD_G07.zip` | `index.html` + `video/demo-completa.mp4` | ~26 MiB |
-| **Conjunto** | — | **~27,2 MiB (muy por debajo del límite de 100 MB)** |
+| `ProyectoSSD_G07.zip` | 509 ficheros: fuentes, tests, docs, specs, `.specify/` y `frontend/public/demo/video/demo-completa.mp4`; excluye `.git/`, `node_modules/`, `dist/`, cachés, los propios ZIP y el vídeo fuente WebM | 28.549.787 bytes (~27,2 MiB) |
+| `DemoSSD_G07.zip` | `index.html`, `video/demo-completa.mp4` y `LEEME.txt` con rutas relativas | 27.295.480 bytes (~26 MiB) |
+| **Conjunto** | — | **55.845.267 bytes (~53,3 MiB, muy por debajo del límite de 100 MB)** |
 
 **`.specify/` — 26 ficheros**
 
 | Ruta | Contenido |
 |---|---|
-| `.specify/memory/constitution.md` | **Constitución ratificada v1.0.0** (fuente única de verdad): 5 principios, restricciones, flujo de calidad y gobernanza |
+| `.specify/memory/constitution.md` | **Constitución ratificada v1.0.0** (fuente única de verdad): 5 principios originales restaurados, desglose operativo derivado, restricciones, flujo de calidad y gobernanza |
 | `.specify/feature.json`, `init-options.json`, `integration.json` | Metadatos de Spec Kit |
 | `.specify/integrations/opencode.manifest.json`, `speckit.manifest.json` | Integraciones con el entorno de agentes |
 | `.specify/scripts/bash/` (7 ficheros) | `common.sh`, `create-new-feature.sh`, `setup-plan.sh`, `setup-tasks.sh`, `resolve-template.sh` y variantes de `check-prerequisites` |
@@ -1348,7 +1375,7 @@ Todas las carpetas incluyen `spec.md`, `plan.md`, `tasks.md`, `research.md`, `da
 | Fichero | Contenido |
 |---|---|
 | `README.md` | Arranque con Docker y local, variables de entorno, comandos de prueba, índice de las 8 historias y enlace a la demo |
-| `CONSTITUTION.md` | Resumen informativo (prevalece `.specify/memory/constitution.md`) |
+| `CONSTITUTION.md` | Resumen informativo de los cinco principios originales (prevalece `.specify/memory/constitution.md`) |
 | `.env.example` | Variables de entorno documentadas sin secretos |
 | `docker-compose.yml`, `Dockerfile` | Orquestación y build multi-etapa |
 | `docs/agrupamiento.md` | Reparto de Nayara (HU-01/02/03/08) y José Miguel (HU-04/05/06/07), dependencias y acuerdos |

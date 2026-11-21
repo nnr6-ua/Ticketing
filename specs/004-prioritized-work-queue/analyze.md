@@ -1,5 +1,7 @@
 # Análisis de consistencia — HU-04 Cola priorizada
 
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
 Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/work-queue.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |
@@ -9,6 +11,6 @@ Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/work-qu
 | A-004-3 | Constitution Check usaba principios resumidos y no tenía re-check claro. | Cerrado: principios I–V canónicos y nueva sección post-diseño. |
 | A-004-4 | Tareas T091–T093 y T096–T099 seguían abiertas pese a existir código/pruebas. | Cerrado: marcadas como completadas con evidencia en `tasks.md`. |
 
-Pendientes no bloqueantes para la especificación: T085–T088 y T090 (documentación/ejecución completa de los escenarios V-01…V-22 y de la suite), T094 (regresión DST) y T095 (suite completa PostgreSQL documentada). No afectan a la coherencia RF/SC del contrato.
+Pendientes no bloqueantes para la especificación: T085–T088 y T090 (ejecución manual con navegador/lector de pantalla de los escenarios V-01…V-22). T094 y T095 quedaron cerradas el 2026-11-21 con evidencia en `backend/tests/unit/test_sla.py:159-209` y `quickstart.md:188-196,425-426`. La excepción manual no afecta a la coherencia RF/SC del contrato.
 
 Resultado: **CONSISTENTE CON SEGUIMIENTO**.

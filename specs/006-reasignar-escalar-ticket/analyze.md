@@ -1,6 +1,8 @@
 # Análisis de consistencia — HU-06 Reasignar y escalar
 
-Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/assignment.openapi.yaml` y código implementado.
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
+Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/assignee-change.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |
 |---|---|---|

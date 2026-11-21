@@ -58,16 +58,26 @@ HU-03 completa el intercambio de información entre el usuario creador y el téc
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Constitución ratificada: `.specify/memory/constitution.md` (v1.0.0). `CONSTITUTION.md` en la raíz se conserva como resumen de producto; ante conflicto prevalece la constitución ratificada.
+Constitución ratificada: `.specify/memory/constitution.md` (v1.0.0; texto original restaurado el 2026-11-21). `CONSTITUTION.md` en la raíz se conserva como resumen de producto; ante conflicto prevalece la constitución ratificada.
 
-| Principio | Resultado | Justificación |
+| # | Principio rector canónico | Resultado | Justificación |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASS | No se crea tabla ni persistencia de avisos; se reutilizan los componentes y servicios existentes. |
+| 2 | Idioma y mercado | PASS | Textos y errores en es-ES, fechas en `Europe/Madrid` y moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASS | Solo petición/respuesta y recordatorio de HU-03; ninguna acción nueva fuera de la spec. |
+| 4 | Verificable por una persona no técnica | PASS | `HU03-SC-008` se comprueba desde la app y el quickstart; las tareas cubren estados, permisos y errores con pruebas ejecutables. |
+| 5 | Datos del usuario con respeto | PASS | Identidad solo del JWT; comentarios internos filtrados antes de serializar; sin secretos en código. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Resultado | Justificación |
 |---|---|---|
-| I. Arquitectura por capas y stack fijado | PASS | Los comandos viven en `ticket_workflow.py` y la lectura en `ticket_timeline.py`; se reutilizan FastAPI, SQLAlchemy, Alembic, Vue 3, Pinia y los componentes existentes. No hay tecnologías nuevas. |
-| II. Modelo de datos estable y migraciones aditivas | PASS | Se amplía el enum y se añade una columna anulable con FK e índice; no se renombra ni elimina nada. `upgrade`/`downgrade` son verificables y el `downgrade` conserva los valores del enum de forma documentada. |
-| III. Seguridad y mínimo privilegio | PASS | La identidad sale solo del JWT; la autorización se aplica en servidor (técnico asignado para solicitar, creador para responder) y los comentarios internos se filtran antes de serializar. |
-| IV. Contratos primero y pruebas verificables | PASS | OpenAPI y contrato de componentes preceden a la implementación. Las tareas cubren matriz de estados, permisos, visibilidad, atomicidad, concurrencia, idempotencia, códigos de error y rendimiento. `HU03-SC-008` se reformula para ser verificable solo con la app y el quickstart. |
-| V. Simplicidad, trazabilidad y experiencia en español | PASS | No se crea tabla ni persistencia de avisos; la línea temporal append-only conserva autor, fecha y estados. Textos en es-ES, fechas en `Europe/Madrid`, accesibilidad WCAG 2.1 AA. |
-| Restricciones adicionales | PASS | Se mantiene el formato de error, los comandos POST compatibles con el cliente, el p95 < 300 ms con prueba explícita (T061) y la revisión de accesibilidad. |
+| Arquitectura por capas y stack fijado | PASS | Comandos en `ticket_workflow.py` y lectura en `ticket_timeline.py`; se reutilizan FastAPI, SQLAlchemy, Alembic, Vue 3, Pinia y los componentes existentes. |
+| Modelo de datos estable y migraciones aditivas | PASS | Enum ampliado y columna anulable con FK e índice; sin renombrados ni borrados; `upgrade`/`downgrade` verificables. |
+| Seguridad y mínimo privilegio | PASS | Autorización en servidor: técnico asignado para solicitar, creador para responder. |
+| Contratos primero y pruebas verificables | PASS | OpenAPI y contrato de componentes antes de implementar; matriz de estados, permisos, visibilidad, atomicidad, concurrencia, idempotencia y códigos de error cubiertos. |
+| Simplicidad, trazabilidad y experiencia en español | PASS | Línea temporal append-only con autor y fecha; textos es-ES, fechas `Europe/Madrid` y accesibilidad WCAG 2.1 AA. |
+| Restricciones adicionales | PASS | Formato de error, comandos POST, p95 < 300 ms con prueba explícita (T061) y revisión de accesibilidad. |
 
 **Post-design re-check (Phase 1)**: PASS. El diseño no introduce violaciones; no se requiere `Complexity Tracking`.
 

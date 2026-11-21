@@ -189,31 +189,40 @@ Esta sección fija, de forma normativa para la implementación, las cinco decisi
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-La constitución del proyecto está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, 2026-11-02). Se evalúan sus cinco principios y sus restricciones adicionales.
+La constitución del proyecto está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, ratificada el 2026-11-02; texto original restaurado el 2026-11-21). Se evalúan sus cinco principios rectores originales y sus restricciones adicionales derivadas.
 
 ### Pre-Phase 0
 
-| Principio / restricción | Resultado | Justificación |
+| # | Principio rector canónico | Resultado | Justificación |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASS | Catálogo fijo en código, sin tabla de configuración; notificación con tabla + sondeo de 15 s en lugar de infraestructura en tiempo real. |
+| 2 | Idioma y mercado | PASS | Mensajes es-ES, fechas `Europe/Madrid` y moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASS | Solo reasignación, escalado y notificación de HU-06; no se añaden motores de workflow ni servicios externos. |
+| 4 | Verificable por una persona no técnica | PASS | OpenAPI y contrato de componentes previos; escenarios del quickstart y pruebas de estados, destinos, permisos, idempotencia y notificaciones comprobables desde la app. |
+| 5 | Datos del usuario con respeto | PASS | Identidad solo desde JWT; autorización reevaluada en servidor; técnico anterior pierde escritura y visibilidad interna al cambiar `assignee_id`. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Resultado | Justificación |
 |---|---|---|
-| I. Arquitectura por capas y stack fijado | PASS | Se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, TypeScript, Pinia, Tailwind y Vitest. Los endpoints delegan en `assignee_change.py` y `notifications.py`; no se añaden motores ni servicios externos. |
-| II. Modelo de datos estable y migraciones aditivas | PASS | La migración `0004_assignee_changes` añade valor al enum existente, columnas anulables o con defecto, una tabla nueva e índices. No renombra ni elimina columnas/tablas. La línea temporal sigue siendo append-only. |
-| III. Seguridad y mínimo privilegio | PASS | Identidad solo desde JWT; solo el técnico asignado vigente ejecuta comandos y consulta opciones. Los roles no técnicos reciben `403 forbidden`, el creador técnico no asignado también `forbidden` por precedencia y el técnico anterior `not_ticket_assignee`; el creador que es el técnico asignado opera como responsable. La autorización se reevalúa en servidor; el técnico anterior pierde escritura y visibilidad interna al cambiar `assignee_id`. |
-| IV. Contratos primero y pruebas verificables | PASS | Se documentan OpenAPI y contrato de componentes antes de implementar. El plan enumera pruebas de estados, permisos, destinos, visibilidad, atomicidad, concurrencia, idempotencia, notificaciones y códigos estables. |
-| V. Simplicidad, trazabilidad y español de España | PASS | Catálogo fijo en código, sin tabla de configuración; notificación con tabla + sondeo de 15 s en lugar de infraestructura en tiempo real; línea temporal como fuente de trazabilidad; mensajes es-ES y fechas `Europe/Madrid`. |
-| **Cross-reference**: HU06-RN-11 precedencia y HU06-RN-10/HU06-RF-025 | — | **HU06-RN-11**: rol no técnico → `403 forbidden`; creador técnico no asignado → `forbidden` con precedencia sobre `not_ticket_assignee`; creador asignado opera como responsable; técnico anterior no creador → `not_ticket_assignee`. **HU06-RF-025**: "El sistema DEBE impedir que el técnico se reasigne el ticket a sí mismo" alinea con HU06-RN-10. Ver también HU06-RN-10 y HU06-RN-11 para reglas de autorización. |
-| Restricciones adicionales | PASS | Formato de error heredado, comandos POST compatibles con el cliente GET/POST, paginación existente, p95 < 300 ms y accesibilidad AA. |
+| Arquitectura por capas y stack fijado | PASS | Se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, TypeScript, Pinia, Tailwind y Vitest; endpoints delegan en `assignee_change.py` y `notifications.py`. |
+| Modelo de datos estable y migraciones aditivas | PASS | `0004_assignee_changes` añade valor al enum, columnas anulables/con defecto, tabla nueva e índices; sin renombrados ni borrados; línea temporal append-only. |
+| Seguridad y mínimo privilegio | PASS | Solo el técnico asignado vigente ejecuta comandos y consulta opciones; precedencia HU06-RN-11 y prohibición de reasignarse a sí mismo (HU06-RF-025) aplicadas en servidor. |
+| Contratos primero y pruebas verificables | PASS | Matriz de estados, permisos, destinos, visibilidad, atomicidad, concurrencia, idempotencia, notificaciones y códigos estables cubierta. |
+| Simplicidad, trazabilidad y español de España | PASS | Línea temporal como fuente de trazabilidad; mensajes es-ES y fechas `Europe/Madrid`. |
+| Restricciones adicionales | PASS | Formato de error heredado, comandos POST, paginación, p95 < 300 ms y accesibilidad AA. |
 
 ### Post-design re-check (Phase 1)
 
-| Principio / restricción | Resultado | Justificación |
-|---|---|---|
-| I. Arquitectura por capas | PASS | `api/v1/tickets.py` y `api/v1/notifications.py` solo orquestan; la selección determinista, la idempotencia y la transacción viven en `services/assignee_change.py`; la lectura de notificaciones en `services/notifications.py`. |
-| II. Modelo de datos y migraciones | PASS | `data-model.md` detalla columnas, restricciones e invariantes. El `downgrade()` elimina primero notificaciones, después columnas/constraints y por último recrea el enum `timeline_event_type` sin `assignee_change`; la destrucción de datos de HU-06 se documenta y exige copia de seguridad. |
-| III. Seguridad y mínimo privilegio | PASS | `ensure_assignee_change_actor` se añade en `ticket_workflow.py` sin alterar `_ensure_writer` de HU-05; las opciones y comandos exigen rol `tecnico` y asignación vigente. Los roles no técnicos reciben `403 forbidden`; el creador técnico no asignado recibe `forbidden` con precedencia sobre `not_ticket_assignee`; el creador asignado opera como responsable y el técnico anterior recibe `not_ticket_assignee` salvo en el replay idéntico, que no escribe. La visibilidad interna se recalcula por `assignee_id`. |
-| IV. Contratos y pruebas | PASS | El contrato OpenAPI incluye los nuevos recursos, DTOs y catálogo de errores; el contrato de componentes fija props, emits, estados y accesibilidad. Las pruebas cubren la matriz de destinos, la selección determinista y la no escritura ante rechazo. |
-| V. Simplicidad y trazabilidad | PASS | No se añade un servicio de notificaciones externo ni una tabla de colas. La notificación es una fila más en la misma transacción; la cola sigue derivándose de `tickets.assignee_id`. |
+| # | Principio rector canónico | Resultado | Justificación |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASS | Sin servicio externo ni tabla de colas; la notificación es una fila en la misma transacción. |
+| 2 | Idioma y mercado | PASS | Contrato, mensajes y quickstart en es-ES; fechas `Europe/Madrid`. |
+| 3 | Cero alcance fantasma | PASS | El diseño final cubre solo reasignación, escalado y notificación de HU-06. |
+| 4 | Verificable por una persona no técnica | PASS | Contrato OpenAPI y de componentes; pruebas de matriz de destinos, selección determinista y no escritura ante rechazo. |
+| 5 | Datos del usuario con respeto | PASS | `ensure_assignee_change_actor` sin alterar HU-05; visibilidad interna recalculada por `assignee_id` y precedencia de permisos aplicada en servidor. |
 
-**Resultado**: PASS. No hay violaciones que justificar en `Complexity Tracking`.
+**Resultado**: PASS. No hay violaciones que justificar en `Complexity Tracking`. El desglose operativo derivado (capas, migración reversible, contratos y trazabilidad) permanece verificado.
 
 **Nota de remediación (tras `/speckit.analyze`)**: se ajustó `tasks.md` sin alterar el diseño ni los contratos. En la primera ronda, las tareas de prueba que estaban en Foundational se movieron a la historia que las consume y se colocaron antes de su implementación (`T019`, `T020` y `T022` a US1; `T081` a US1 antes de implementar componentes; `T024` a US3; `T021` a US4; `T079` como prueba transversal al inicio de Phase 2), de modo que se cumple el Principio IV (pruebas escritas y en rojo antes de implementar). También se añadieron la guarda de token en `AppHeader` (`T068`) y su prueba (`T055`), la limpieza del sondeo ante `401` (`T065`, `T057`), la precisión de qué DTOs llevan `request_id`/`expected_updated_at` (`T013`), el marcado `[P]` de `T036`/`T037`, la separación de la accesibilidad de la campana a US4 y el requisito de `TEST_DATABASE_URL` en el gate `T083`. En la segunda ronda se corrigieron los hallazgos restantes: (a) `T070` (permisos/capacidades), `T071` (concurrencia) y `T086` (inmutabilidad) se movieron a Phase 2 para que se escriban en rojo antes de los comandos que las satisfacen; (b) `T021` (creación de notificación) se movió a Foundational con su prueba unitaria `T090`, porque US1/US2 la necesitan antes de US4; (c) `T072` se dividió en la prueba de montaje de US1 (`T072`) y la prueba de pérdida de capacidades de US5 (`T089`); (d) se añadió `T091` para la latencia percibida en cliente, de modo que `T079` solo cubre el rendimiento en servidor; (e) se ampliaron `T033`, `T050`, `T070`, `T074`, `T079` y `T087`; y (f) se fijó en HU06-RN-11 la precedencia del rol no técnico y del creador técnico no asignado, implementada en el helper `ensure_assignee_change_actor`, manteniendo que el creador asignado puede operar como responsable. El total queda en 91 tareas.
 

@@ -5,7 +5,7 @@
 | Nayara | 1 + 2 + 3 + 8 | [001](../specs/001-crear-ticket/spec.md), [002](../specs/002-ticket-timeline-history/spec.md), [003](../specs/003-responder-peticion-tecnico/spec.md), [008](../specs/008-configuracion-plazos-sla/spec.md) | Ciclo del solicitante y base de configuración: alta del ticket, consulta de estado e historial, petición/respuesta de información y catálogos/plazos SLA |
 | José Miguel Sáez Castro | 4 + 5 + 6 + 7 | [004](../specs/004-prioritized-work-queue/spec.md), [005](../specs/005-cambio-estado-resolucion/spec.md), [006](../specs/006-reasignar-escalar-ticket/spec.md), [007](../specs/007-dashboard-cumplimiento-sla/spec.md) | Ciclo del equipo técnico y supervisión: cola priorizada, cambio de estado y resolución, reasignación/escalado y dashboard de cumplimiento |
 
-Especificación compartida, propiedad de Nayara y utilizada por las ocho historias: [000](../specs/000-helpdesk-ticketing/spec.md). La constitución ratificada está en [`.specify/memory/constitution.md`](../.specify/memory/constitution.md); `CONSTITUTION.md` en la raíz es solo un resumen informativo.
+Especificación compartida, propiedad de Nayara y utilizada por las ocho historias: [000](../specs/000-helpdesk-ticketing/spec.md). La constitución ratificada, con los cinco principios originales del encargo, está en [`.specify/memory/constitution.md`](../.specify/memory/constitution.md); `CONSTITUTION.md` en la raíz es solo un resumen informativo.
 
 ## Por qué así
 

@@ -1,5 +1,7 @@
 # Convergencia — HU-06 Reasignar y escalar
 
+> Evaluación inicial: [converge-inicial.md](converge-inicial.md) · Evaluación final: [converge-final.md](converge-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
 | Elemento | Estado |
 |---|---|
 | Especificación y clarificaciones | Cerradas |

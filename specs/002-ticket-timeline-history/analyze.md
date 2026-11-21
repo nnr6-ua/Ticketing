@@ -1,6 +1,8 @@
 # Análisis de consistencia — HU-02 Estado e historial
 
-Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/timeline.openapi.yaml` y código implementado.
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [matriz global](../000-helpdesk-ticketing/traceability-matrix.md)
+
+Fecha: 2026-11-19. Entrada: `spec.md`, `plan.md`, `tasks.md`, `contracts/ticket-timeline.query.openapi.yaml` y código implementado.
 
 | ID | Hallazgo | Resolución |
 |---|---|---|

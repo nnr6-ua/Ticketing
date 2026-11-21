@@ -1,5 +1,7 @@
 # Convergencia — Spec núcleo `000`
 
+> Evaluación inicial: [converge-inicial.md](converge-inicial.md) · Evaluación final: [converge-final.md](converge-final.md) · [matriz global](traceability-matrix.md)
+
 | Elemento | Estado |
 |---|---|
 | Spec y checklist | Revisadas y cerradas |

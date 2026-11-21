@@ -9,15 +9,15 @@
 
 ## Principios constitucionales (canónicos)
 
-| Principio | Aplicación en el núcleo |
-|---|---|
-| I. Arquitectura por capas y stack fijado | API → servicios → modelos/BD; interfaz desacoplada mediante contratos OpenAPI. |
-| II. Modelo de datos estable y migraciones aditivas | Modelos compartidos; migraciones aditivas; línea temporal `append-only`. |
-| III. Seguridad y mínimo privilegio | Identidad desde JWT; autorización en servidor; sin secretos en código. |
-| IV. Contratos primero y pruebas verificables | OpenAPI por historia, pruebas de contrato/integración/componente y quickstarts ejecutables. |
-| V. Simplicidad, trazabilidad y experiencia en español | Un único modelo de ticket, errores y copia en es-ES, trazabilidad RF/SC en cada historia. |
+| # | Principio rector canónico | Aplicación en el núcleo |
+|---|---|---|
+| 1 | **Simplicidad ante todo** | Un único modelo de ticket y flujo, sin colas, motores ni servicios externos en v1. |
+| 2 | **Idioma y mercado** | Contratos, errores e interfaz en español de España; euro si se mostrara importe. |
+| 3 | **Cero alcance fantasma** | Toda RF/SC sale de las specs 000–008; las ideas nuevas se proponen, no se construyen. |
+| 4 | **Verificable por una persona no técnica** | Quickstarts ejecutables por historia con escenarios comprobables desde la app. |
+| 5 | **Datos del usuario con respeto** | Solo datos imprescindibles, identidad desde JWT, autorización en servidor y sin secretos versionados. |
 
-Resultado: **PASA**, sin excepciones.
+El perfil operativo (stack, capas, migraciones aditivas, contratos OpenAPI, JWT y accesibilidad) queda recogido en `.specify/memory/constitution.md` como desglose derivado de estos cinco principios. Resultado: **PASA**, sin excepciones.
 
 ## Estructura acordada
 

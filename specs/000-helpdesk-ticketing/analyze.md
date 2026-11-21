@@ -1,5 +1,7 @@
 # Análisis de consistencia — Spec núcleo `000`
 
+> Informe inicial: [analyze-inicial.md](analyze-inicial.md) · Informe final: [analyze-final.md](analyze-final.md) · [registro global](traceability-matrix.md)
+
 Fecha: 2026-11-19.
 
 | ID | Hallazgo | Resolución |

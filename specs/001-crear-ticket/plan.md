@@ -47,15 +47,25 @@ La solución es una aplicación web con frontend Vue 3 + Tailwind CSS + Headless
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Constitución aplicable: [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md) (v1.0.0, ratificada). [`CONSTITUTION.md`](../../CONSTITUTION.md) en la raíz es solo un resumen informativo.
+Constitución aplicable: [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md) (v1.0.0; texto original restaurado el 2026-11-21). [`CONSTITUTION.md`](../../CONSTITUTION.md) en la raíz es solo un resumen informativo.
 
-| Principio canónico | Cumplimiento | Evidencia |
-|-----------|--------------|-----------|
-| I. Arquitectura por capas y stack fijado | PASA | FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL y Vue 3 + TypeScript + Vite + Pinia + Tailwind; `api → services → models/db`; no se introduce ninguna tecnología nueva. |
-| II. Modelo de datos estable y migraciones aditivas | PASA | La creación reutiliza el modelo `Ticket` y añade columnas/índices de forma aditiva con Alembic; la línea temporal es `append-only` y el número de ticket es secuencial e inmutable. |
-| III. Seguridad y mínimo privilegio | PASA | El creador se toma del JWT; no se acepta `creator_id` manipulable; los adjuntos se validan por tipo y tamaño; sin secretos en código. |
-| IV. Contratos primero y pruebas verificables | PASA | `contracts/openapi.yaml` precede a la implementación; `quickstart.md` y las pruebas de contrato/integración cubren duplicados, adjuntos todo-o-nada, límites y códigos de error. |
-| V. Simplicidad, trazabilidad y experiencia en español | PASA | Un único flujo de creación, sin abstracciones especulativas; copia y errores en es-ES; la creación queda registrada como primer evento de la línea temporal. |
+| # | Principio rector canónico | Resultado | Evidencia |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASA | Un único flujo de creación, sin abstracciones especulativas ni servicios externos. |
+| 2 | Idioma y mercado | PASA | Copia y errores en es-ES; moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASA | Solo RF/SC de HU-01; cualquier idea nueva se propone, no se construye. |
+| 4 | Verificable por una persona no técnica | PASA | `quickstart.md` y pruebas ejecutables cubren duplicados, adjuntos todo-o-nada, límites y códigos desde la app. |
+| 5 | Datos del usuario con respeto | PASA | `creator_id` sale del JWT, se piden solo datos necesarios, adjuntos validados y sin secretos versionados. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Cumplimiento | Evidencia |
+|----------|--------------|-----------|
+| Arquitectura por capas y stack fijado | PASA | FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL y Vue 3 + TypeScript + Vite + Pinia + Tailwind; `api → services → models/db`; no se introduce ninguna tecnología nueva. |
+| Modelo de datos estable y migraciones aditivas | PASA | La creación reutiliza el modelo `Ticket` y añade columnas/índices de forma aditiva con Alembic; la línea temporal es `append-only` y el número de ticket es secuencial e inmutable. |
+| Seguridad y mínimo privilegio | PASA | El creador se toma del JWT; no se acepta `creator_id` manipulable; los adjuntos se validan por tipo y tamaño; sin secretos en código. |
+| Contratos primero y pruebas verificables | PASA | `contracts/openapi.yaml` precede a la implementación; `quickstart.md` y las pruebas de contrato/integración cubren duplicados, adjuntos todo-o-nada, límites y códigos de error. |
+| Simplicidad, trazabilidad y experiencia en español | PASA | Un único flujo de creación, sin abstracciones especulativas; copia y errores en es-ES; la creación queda registrada como primer evento de la línea temporal. |
 
 **Resultado**: sin violaciones. No se requiere justificación en Complexity Tracking.
 
@@ -167,15 +177,15 @@ docker-compose.yml             # PostgreSQL 16 para desarrollo local
 
 *Re-evaluación tras completar `research.md`, `data-model.md`, `contracts/openapi.yaml` y `quickstart.md`.*
 
-| Principio canónico | Resultado | Nota |
-|-----------|-----------|------|
-| I. Arquitectura por capas y stack fijado | PASA | El diseño final mantiene el stack fijado, dos aplicaciones, una base de datos y almacenamiento local de adjuntos; sin colas, caché ni servicios externos. |
-| II. Modelo de datos estable y migraciones aditivas | PASA | El contrato y `data-model.md` solo introducen campos aditivos y una migración reversible; no se renombra ni elimina nada. |
-| III. Seguridad y mínimo privilegio | PASA | Identidad del JWT, validación estricta de MIME/tamaño y rutas de adjuntos derivadas del número de ticket; sin secretos versionados. |
-| IV. Contratos primero y pruebas verificables | PASA | `contracts/openapi.yaml`, `quickstart.md` y las pruebas ejecutables cubren los diez escenarios manuales y los códigos de error. |
-| V. Simplicidad, trazabilidad y experiencia en español | PASA | Contrato, datos de siembra, mensajes y quickstart en es-ES; la creación genera su entrada inicial en la línea temporal. |
+| # | Principio rector canónico | Resultado | Nota |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASA | Diseño final sin colas, caché ni servicios externos; una sola vista de creación. |
+| 2 | Idioma y mercado | PASA | Contrato, datos de siembra, mensajes y quickstart en es-ES; euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASA | El diseño cubre solo HU-01; no se añaden vistas ni comandos fuera de la spec. |
+| 4 | Verificable por una persona no técnica | PASA | Los diez escenarios manuales y los códigos de error están cubiertos por `quickstart.md` y pruebas ejecutables. |
+| 5 | Datos del usuario con respeto | PASA | Identidad del JWT, validación estricta de MIME/tamaño y sin secretos versionados. |
 
-**Resultado post-diseño**: sin violaciones.
+**Resultado post-diseño**: sin violaciones. El desglose operativo derivado sigue cumpliéndose sin cambios.
 
 ## Complexity Tracking
 

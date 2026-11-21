@@ -70,16 +70,26 @@ La solución reutiliza el modelo existente (`categories`, `priorities`, `tickets
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-La constitución aplicable está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, 2026-11-02).
+La constitución aplicable está ratificada en `.specify/memory/constitution.md` (versión 1.0.0, ratificada el 2026-11-02; texto original restaurado el 2026-11-21).
 
-| Principio / restricción | Resultado | Justificación |
+| # | Principio rector canónico | Resultado | Justificación |
+|---|---|---|---|
+| 1 | Simplicidad ante todo | PASS | Versión global por transacción y reglas versionadas simples; sin motor de reglas ni configuración especulativa. |
+| 2 | Idioma y mercado | PASS | Mensajes es-ES, fechas `Europe/Madrid` y moneda en euro si se mostrara importe. |
+| 3 | Cero alcance fantasma | PASS | Solo configuración de plazos de HU-08; no se añaden importaciones masivas, programación futura ni calendarios laborales. |
+| 4 | Verificable por una persona no técnica | PASS | Contratos y quickstart con escenarios de permisos, validación, versionado y no retroactividad comprobables desde la app; pruebas ejecutables listadas. |
+| 5 | Datos del usuario con respeto | PASS | `require_admin` se aplica en servidor; usuarios no administradores reciben `403` sin datos de configuración; sin secretos en código. |
+
+La tabla siguiente es el **desglose operativo derivado** del documento ratificado; no sustituye a los cinco principios anteriores.
+
+| Concreción operativa | Resultado | Justificación |
 |---|---|---|
-| I. Arquitectura por capas y stack fijado | PASS | Se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, Pinia, Tailwind y Vitest. Los endpoints `/admin/**` delegan en `app/services/configuration.py` y `app/services/sla_resolution.py`; no se añaden motores externos. |
-| II. Modelo de datos estable y migraciones aditivas | PASS | La migración `0006_sla_configuration` solo añade tablas, columnas anulables, índices y enums. No renombra ni elimina columnas. `tickets` conserva `sla_deadline` y `sla_version`; se añaden columnas de snapshot. El histórico es append-only. |
-| III. Seguridad y mínimo privilegio | PASS | `require_admin` se aplica en servidor a toda ruta administrativa. Usuario, técnico y supervisor reciben `403 forbidden` sin datos de configuración administrativa, pero conservan el catálogo operativo activo necesario para crear tickets. El frontend oculta la ruta, pero no es la defensa. Sin `v-html`. |
-| IV. Contratos primero y pruebas verificables | PASS | Se documentan OpenAPI y contrato de componentes antes de implementar. El plan enumera pruebas de permisos, validación, versionado, no retroactividad, atomicidad, concurrencia, idempotencia, histórico y contrato; T017/T031/T040/T052 cubren comandos repetidos. |
-| V. Simplicidad, trazabilidad y español de España | PASS | Se usa una versión global por transacción y reglas versionadas simples; no se introduce un motor de reglas. El histórico registra autor, fecha y valores anteriores/nuevos. Mensajes es-ES y fechas `Europe/Madrid`. |
-| Restricciones adicionales | PASS | Formato de error heredado, comandos POST, paginación del histórico, presupuesto p95 verificado por T070 y accesibilidad AA verificada por T067/T071. |
+| Arquitectura por capas y stack fijado | PASS | Endpoints `/admin/**` delegan en `app/services/configuration.py` y `app/services/sla_resolution.py`; se reutilizan FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, Vue 3, Pinia, Tailwind y Vitest. |
+| Modelo de datos estable y migraciones aditivas | PASS | `0006_sla_configuration` solo añade tablas, columnas anulables, índices y enums; sin renombrados ni borrados; histórico append-only. |
+| Seguridad y visibilidad | PASS | El frontend oculta la ruta, pero la defensa está en servidor; catálogo operativo activo disponible para crear tickets; sin `v-html`. |
+| Contratos y pruebas | PASS | OpenAPI y contrato de componentes previos; pruebas de permisos, validación, versionado, no retroactividad, atomicidad, concurrencia, idempotencia, histórico y contrato. |
+| Trazabilidad y accesibilidad | PASS | El histórico registra autor, fecha y valores anteriores/nuevos; AA verificado por T067/T071. |
+| Restricciones adicionales | PASS | Formato de error heredado, comandos POST, paginación y p95 verificado por T070. |
 
 **Post-design re-check (Phase 1)**: PASS condicionado a ejecutar las pruebas de idempotencia, rendimiento y accesibilidad incluidas en `tasks.md`. No se requiere `Complexity Tracking`.
 
